@@ -7,6 +7,12 @@
  * - $show_contact: Boolean to show/hide the contact section before it (default: false)
  */
 
+// Reached only through index.php: asked for by its own name, it is not a page.
+if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
+    http_response_code(404);
+    exit('404 — Not found');
+}
+
 $show_donation = $show_donation ?? false;
 $show_contact = $show_contact ?? false;
 ?>
