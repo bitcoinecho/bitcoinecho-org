@@ -8,6 +8,12 @@
  * - $content: Parsed HTML content from markdown
  */
 
+// Reached only through index.php: asked for by its own name, it is not a page.
+if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
+    http_response_code(404);
+    exit('404 — Not found');
+}
+
 // Set page metadata for header
 $page_title = htmlspecialchars($title) . ' — Bitcoin Echo';
 $page_description = htmlspecialchars($title) . ' — Bitcoin Echo, a Bitcoin full node written to be finished.';

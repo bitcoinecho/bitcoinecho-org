@@ -3,6 +3,12 @@
  * Bitcoin Echo — Homepage
  */
 
+// Reached only through index.php: asked for by its own name, it is not a page.
+if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
+    http_response_code(404);
+    exit('404 — Not found');
+}
+
 // Set page metadata for header
 $page_title = 'Bitcoin Echo — A Bitcoin full node written to be finished';
 $page_description = 'A Bitcoin full node in C, written to be finished. Each edition will enforce the consensus rules active on Bitcoin\'s main network when it is sealed, and then change only to fix defects. The first edition is being built and checked against the real chain.';
