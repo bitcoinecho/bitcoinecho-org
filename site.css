@@ -1,0 +1,650 @@
+/*
+ * The layout particular to the Bitcoin Echo website. The look of every
+ * component is in /design/components.css. Every colour, size and duration
+ * here is a token from /design/tokens.css; the width in a media query is
+ * the one literal, since a custom property cannot be used there.
+ *
+ * Breakpoints: phone below 48rem, tablet from 48rem, desktop from 64rem,
+ * and the full page width, with a margin beside documents, from 70rem.
+ * The phone query ends at 47.9375rem so that it never overlaps the
+ * tablet one.
+ */
+
+/* The page column. Every band of the page, header and footer included,
+   keeps its content between the column's two edges. The gutter is the
+   space between the column and the window at narrower widths. */
+
+:root {
+  --gutter: var(--space-5);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: var(--space-6);
+  }
+}
+
+/* Header: the name at the left; the sections and the theme control at the
+   right. The theme control is three quiet words after a hairline; the
+   choice in force is underlined in ink. */
+
+.site-nav,
+.site-footer {
+  padding-left: max(var(--gutter), calc((100% - var(--width-page)) / 2 + var(--gutter)));
+  padding-right: max(var(--gutter), calc((100% - var(--width-page)) / 2 + var(--gutter)));
+}
+
+.site-nav > ul {
+  margin-left: auto;
+}
+
+.theme-switch {
+  display: flex;
+  gap: 0;
+}
+
+.theme-switch .button {
+  min-height: var(--size-target);
+  padding: 0 var(--space-2);
+  border-color: transparent;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  letter-spacing: normal;
+}
+
+.theme-switch .button:hover {
+  border-color: transparent;
+  color: var(--color-rubric);
+}
+
+.theme-switch .button[aria-pressed="true"] {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--border-width-strong);
+  text-underline-offset: var(--space-2);
+}
+
+@media (min-width: 48rem) {
+  .theme-switch {
+    padding-left: var(--space-3);
+    border-left: var(--border-rule);
+  }
+}
+
+/* At phone width the name and the theme control share the first line and
+   the three sections take the second, so every link stays in view
+   without a menu. */
+@media (max-width: 47.9375rem) {
+  .site-nav {
+    column-gap: var(--space-3);
+  }
+
+  .site-nav > ul {
+    order: 1;
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .theme-switch {
+    margin-left: auto;
+    margin-right: calc(-1 * var(--space-2));
+  }
+}
+
+/* Every page's content sits in one column at the page width. */
+
+main {
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: var(--space-6) var(--gutter) var(--space-9);
+  /* A long address or URL breaks rather than widening the page. */
+  overflow-wrap: break-word;
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6)[id] {
+  cursor: pointer;
+}
+
+/* Headings, card titles and the hero's line wrap to even lines. */
+:is(h1, h2, h3, h4, .card-title, .hero-title span) {
+  text-wrap: balance;
+}
+
+.link-copied {
+  margin-left: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  color: var(--color-ink-2);
+}
+
+.link-copied .icon {
+  --icon: var(--icon-check);
+  margin-right: var(--space-1);
+  vertical-align: middle;
+}
+
+/* Documents: the line under the title, and the colophon at the end of
+   Why. */
+
+.prose .standfirst {
+  font-size: var(--text-lg);
+  font-style: italic;
+  line-height: var(--leading-snug);
+  text-wrap: balance;
+}
+
+.prose .colophon {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.prose .colophon > p {
+  margin: 0;
+}
+
+.prose .colophon > p:first-child {
+  font-size: var(--text-lg);
+}
+
+.prose .colophon > p:last-child {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+/* A contents list. In the flow below the page width; from the page width
+   up it stands in the margin beside the document, from its top. A grouped
+   list (How it is checked) heads its groups as labels and, below the page
+   width, leaves out the claims under Shown So Far. */
+
+.contents {
+  padding-top: var(--space-4);
+  border-top: var(--border-rule);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.contents ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contents li + li {
+  margin-top: var(--space-2);
+}
+
+.contents a,
+.contents a:visited {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.contents a:hover {
+  color: var(--color-rubric);
+  text-decoration-line: underline;
+}
+
+.contents-grouped > ol > li + li {
+  margin-top: var(--space-4);
+}
+
+.contents-grouped > ol > li > a {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.contents-grouped ol[data-status] {
+  margin-top: var(--space-2);
+  padding-left: var(--space-5);
+}
+
+.contents ol[data-status] > li::before {
+  top: calc((var(--leading-snug) * 1em - var(--space-4)) / 2);
+}
+
+@media (max-width: 69.9375rem) {
+  .contents-grouped ol[data-status="done"] {
+    display: none;
+  }
+}
+
+@media (min-width: 70rem) {
+  main > .prose {
+    position: relative;
+  }
+
+  .contents {
+    position: absolute;
+    top: 0;
+    left: calc(100% + var(--space-8));
+    width: calc(var(--width-page) - 2 * var(--gutter) - 100% - var(--space-8));
+    margin: 0;
+    padding-top: var(--space-3);
+    border-top: var(--border-ink);
+  }
+}
+
+/* Where it stands: a panel with an ink top edge. It holds Home's dated
+   results and the answer to "Can I run it today?". */
+
+.standing {
+  padding: var(--space-5);
+  border: var(--border-rule);
+  border-top: var(--border-width-strong) solid var(--color-ink);
+  background: var(--color-panel);
+}
+
+.standing > * {
+  margin: 0;
+}
+
+.standing > * + * {
+  margin-top: var(--space-4);
+}
+
+.prose .standing h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.intro {
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+}
+
+.dateline {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+/* Cards, on the home page: one column on a phone, then two, then three. */
+
+.card-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.card > .label + .card-title {
+  display: block;
+  margin-top: var(--space-1);
+}
+
+.card p {
+  margin: 0;
+}
+
+.page-header {
+  margin-bottom: var(--space-7);
+}
+
+/* Home: the opening, centred; then each section under a rule, with its
+   label and title above. */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-8) 0 var(--space-7);
+  text-align: center;
+}
+
+/* The mark is sized in ems; this sets it at about 77 pixels. */
+.hero .mark {
+  font-size: var(--text-5xl);
+}
+
+.hero-title {
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-display);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+}
+
+.hero-title span {
+  display: block;
+  margin-top: var(--space-3);
+  font-size: var(--text-lg);
+  font-style: italic;
+  letter-spacing: normal;
+}
+
+.hero-description {
+  max-width: var(--measure);
+  margin: var(--space-5) 0 0;
+  line-height: var(--leading-body);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.home-section {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: var(--border-rule);
+}
+
+.section-head .label {
+  margin: 0;
+}
+
+.home-section h2 {
+  margin: var(--space-2) 0 var(--space-6);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+}
+
+.columns {
+  display: grid;
+  gap: var(--space-5) var(--space-7);
+  align-items: start;
+}
+
+/* From the desktop width, Home's sections share two tracks: a side track
+   for what introduces (a quotation, a number and a title, a layer's
+   name) and a text track at the reading measure that ends on the page
+   column's right edge. */
+
+.columns.columns-side {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-6);
+}
+
+/* Principles: a ledger, one principle to a row. */
+
+.principle {
+  display: grid;
+  gap: var(--space-1) var(--space-7);
+  padding: var(--space-5) 0;
+  border-top: var(--border-rule);
+}
+
+.principle:last-child {
+  border-bottom: var(--border-rule);
+}
+
+.principle > .card-title {
+  margin: 0;
+}
+
+.principle > p {
+  margin: var(--space-2) 0 0;
+  line-height: var(--leading-body);
+}
+
+/* Architecture: the layers at the page width. A part not yet built carries
+   the pending mark and is set in ink 2. */
+
+.architecture-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.layer {
+  display: grid;
+  gap: var(--space-1) var(--space-7);
+  padding: var(--space-4) var(--space-5);
+  border: var(--border-rule);
+}
+
+.layer.consensus {
+  border: var(--border-width-strong) solid var(--color-ink);
+  background: var(--color-panel);
+}
+
+.layer [data-status="waiting"] {
+  color: var(--color-ink-2);
+}
+
+.layer [data-status="waiting"]::before {
+  content: "";
+  display: inline-block;
+  width: var(--space-4);
+  height: var(--space-4);
+  margin-right: var(--space-1);
+  vertical-align: middle;
+  background: var(--color-pending);
+  -webkit-mask: var(--mark-pending) center / contain no-repeat;
+  mask: var(--mark-pending) center / contain no-repeat;
+}
+
+.architecture-note,
+.manifesto-excerpt {
+  margin-top: var(--space-6);
+}
+
+/* From the Manifesto: the excerpt, then the three documents as a row of
+   rules. */
+
+.section-head + .manifesto-excerpt {
+  margin-top: 0;
+}
+
+.read-on {
+  margin-top: var(--space-7);
+}
+
+.read-on a.card {
+  padding: var(--space-3) 0 0;
+  border: 0;
+  border-top: var(--border-ink);
+  background: none;
+}
+
+.read-on a.card:hover .card-title {
+  color: var(--color-rubric);
+}
+
+@media (min-width: 48rem) {
+  .card-grid,
+  .columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card-grid.read-on {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .columns.columns-side {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure));
+  }
+
+  .principle {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure));
+    grid-template-rows: auto 1fr;
+  }
+
+  .principle > .label {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .principle > .card-title {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .principle > p {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+
+  .layer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--measure) - var(--space-5)));
+    align-items: baseline;
+  }
+
+  .architecture-note,
+  .manifesto-excerpt {
+    margin-left: auto;
+  }
+}
+
+/* Home and Support end with one band: "Get in Touch" and "Support the
+   Work" side by side on Home, the donation alone on Support. Both are
+   headed as labels and set from the left edge. */
+
+main:has(+ .closing) {
+  padding-bottom: 0;
+}
+
+.closing {
+  display: grid;
+  gap: var(--space-7);
+  margin-top: var(--space-8);
+  margin-left: max(var(--gutter), calc((100% - var(--width-page)) / 2 + var(--gutter)));
+  margin-right: max(var(--gutter), calc((100% - var(--width-page)) / 2 + var(--gutter)));
+  padding: var(--space-6) 0 var(--space-8);
+  border-top: var(--border-rule);
+}
+
+@media (min-width: 64rem) {
+  .closing {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure));
+  }
+
+  .closing > :only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The symbol is already in the header and the footer. */
+.cta .mark {
+  display: none;
+}
+
+.cta h2,
+.donation h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-rubric);
+}
+
+.cta > p,
+.donation > p {
+  max-width: var(--measure);
+  margin: var(--space-3) 0 0;
+  line-height: var(--leading-body);
+}
+
+.cta-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.cta-links svg {
+  flex: none;
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.donation-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.donation-qr {
+  display: block;
+  width: calc(var(--space-9) + var(--space-5));
+  height: auto;
+  padding: var(--space-2);
+  border: var(--border-rule);
+  background: var(--color-panel);
+}
+
+.donation-address-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: 100%;
+}
+
+.donation-address {
+  max-width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-edge);
+  background: var(--color-panel);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  user-select: all;
+}
+
+.donation-address:hover,
+.donation-address[data-state="copied"] {
+  border-color: var(--color-ink);
+}
+
+.donation-hint {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-ink-2);
+}
+
+/* Footer */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-7);
+  border-top: var(--border-rule);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* The mark is sized in ems; this sets it at about 31 pixels. */
+.footer-brand .mark {
+  font-size: var(--text-xl);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
