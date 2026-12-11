@@ -24,6 +24,7 @@ The source opens when the node is whole. The first edition is sealed after that,
 <li><a href="#is-the-cryptography-home-made">Is the cryptography home-made?</a></li>
 <li><a href="#was-it-written-by-ai-why-should-i-trust-it">Was it written by AI? Why should I trust it?</a></li>
 <li><a href="#how-do-you-know-it-agrees-with-bitcoin-core">How do you know it agrees with Bitcoin Core?</a></li>
+<li><a href="#what-is-the-orange-paper-and-what-is-echo-to-it">What is the Orange Paper, and what is Echo to it?</a></li>
 <li><a href="#i-run-bitcoin-core-will-i-be-able-to-keep-my-blocks-and-my-settings">I run Bitcoin Core. Will I be able to keep my blocks and my settings?</a></li>
 <li><a href="#does-it-have-a-wallet-will-my-wallet-or-lightning-node-be-able-to-use-it">Does it have a wallet? Will my wallet or Lightning node be able to use it?</a></li>
 <li><a href="#can-i-mine-with-it">Can I mine with it?</a></li>
@@ -96,6 +97,16 @@ It is measured against Core in several independent ways:
 - **Core's test vectors.** Echo passes every case, with none skipped.
 
 See [Shown So Far](/evidence#shown-so-far).
+
+## What is the Orange Paper, and what is Echo to it?
+
+The [Orange Paper](https://github.com/BTCDecoded/blvm-spec) is a written specification of Bitcoin's consensus rules. It gives each rule a name, so the same rule can be pointed to in a document and in code.
+
+Echo is allied with it and written against it. Beside each consensus rule it enforces, Echo's code names the paper's rule, read at one named commit of the paper. A check confirms that every rule in the paper is named in the code or listed with the reason it is not.
+
+Echo does not depend on it. Where the paper and the chain differ, Echo follows the chain and writes the difference down. Every other claim Echo makes is measured against the chain and Bitcoin Core, and stands without the paper.
+
+As with everything on [How It Is Checked](/evidence), nobody outside the project can check this until the source opens.
 
 ## I run Bitcoin Core. Will I be able to keep my blocks and my settings?
 

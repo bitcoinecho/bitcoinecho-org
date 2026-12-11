@@ -70,6 +70,8 @@ Today, most of the nodes that verify the chain run one codebase, Bitcoin Core, a
 
 We would like Echo to be one of many: dozens of independent implementations, even a hundred, each written separately and checked against the chain, against each other, and against a written specification anyone can read. With that many, a change to the rules would have to win over many independent teams, and the people who run their software, before most of the network enforced it. When the implementations agree, the agreement is evidence. When they disagree, one of them has a bug, and finding it is the point.
 
+That specification exists. The [Orange Paper](https://github.com/BTCDecoded/blvm-spec) writes Bitcoin's consensus rules down one by one and gives each a name. Echo is written against it: beside each consensus rule it enforces, Echo's code names the paper's rule. Where the paper and the chain disagree, the chain decides, and the difference is written down. Echo is allied with the paper, not dependent on it.
+
 In 2018, Bitcoin Core fixed a bug that could have let a miner create bitcoin from nothing ([`CVE-2018-17144`](https://bitcoincore.org/en/2018/09/20/notice/)). It was found and fixed before anyone used it on Bitcoin's main network. An independent node that rejected such a block would have made it visible the moment it was mined.
 
 Echo ossifies by design: each edition is finished, and stays finished. Our hope is that Bitcoin's consensus can ossify the same way, not by anyone's decree, but because changing it would take agreement across many finished, independent implementations.

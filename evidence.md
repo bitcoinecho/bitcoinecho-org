@@ -32,6 +32,7 @@ Everything under [Still to Be Shown](#still-to-be-shown) is a claim Echo intends
 <li><a href="#sha-256-ripemd-160-and-sha-1-are-implemented-in-the-tree-and-match-their-official-test-vectors"><code>SHA-256</code>, <code>RIPEMD-160</code> and <code>SHA-1</code> are implemented in the tree and match their official test vectors.</a></li>
 <li><a href="#a-block-that-arrives-tampered-with-or-too-early-is-never-held-against-the-genuine-block">A block that arrives tampered with, or too early, is never held against the genuine block.</a></li>
 <li><a href="#it-can-show-its-work-on-any-script-step-by-step">It can show its work on any script, step by step.</a></li>
+<li><a href="#its-code-names-the-orange-papers-rule-beside-each-consensus-rule-it-enforces">Its code names the Orange Paper's rule beside each consensus rule it enforces.</a></li>
 </ol>
 </li>
 <li><a href="#still-to-be-shown">Still to Be Shown</a>
@@ -201,6 +202,18 @@ A peer can send a real block with its contents altered, or a block whose timesta
 
 </article>
 
+<article class="claim" data-status="done">
+
+### Its code names the Orange Paper's rule beside each consensus rule it enforces.
+
+The [Orange Paper](https://github.com/BTCDecoded/blvm-spec) is a written specification of Bitcoin's consensus rules, and gives each rule a name. Echo's code cites one named commit of the paper. Where the paper and the chain differ, Echo follows the chain, and a document in the source lists each difference.
+
+No other result on this page rests on the paper. Each is measured against the chain and Bitcoin Core.
+
+**How it was checked.** Since 6 December 2026, the command that runs every check also runs three against a copy of the paper. The paper's files are the ones the code cites, by their `SHA-256` hashes. Every rule the code names is in the paper's register of rules. Every rule in the register is named in the code, or listed in that document with the reason it is not, among them the rules not in force on Bitcoin's main network and those of relay rather than of blocks.
+
+</article>
+
 ---
 
 ## Still to Be Shown
@@ -217,6 +230,7 @@ A peer can send a real block with its contents altered, or a block whose timesta
 <li><strong>Through that API it shows the verdict of each rule for any block.</strong></li>
 <li><strong>It warns when it sees signs of rules it does not know.</strong> Tests send blocks that signal an unknown upgrade, and transactions that spend through each place Bitcoin's rules leave open for future soft forks. Each must raise a warning.</li>
 <li><strong>Mining software can ask whether a proposed block is valid. Echo does not build blocks.</strong> Tests submit valid and invalid candidate blocks.</li>
+<li><strong>Every rule of the Orange Paper that forbids something, among those active on Bitcoin's main network, has a test in which Echo refuses it.</strong> A check fails if one has none.</li>
 </ul>
 
 ### Coming from Bitcoin Core
