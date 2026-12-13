@@ -77,7 +77,7 @@ To check a fix, verify its signature against the named keys, and check that it n
 
 ## Is the cryptography home-made?
 
-The signature checks are not. All elliptic-curve signature verification, both ECDSA and Schnorr, is done by `libsecp256k1`, the library Bitcoin Core uses. It is vendored identical to a pinned upstream release and used only to verify. Echo contains no signing or key-generation code.
+The signature checks are not. All elliptic-curve signature verification, both ECDSA and Schnorr, is done by `libsecp256k1`, the library Bitcoin Core uses. It is vendored identical to a pinned upstream release and used only to verify. Nothing the node's code can call signs or generates keys.
 
 The hash functions, `SHA-256`, `RIPEMD-160` and `SHA-1`, are implemented in Echo's own source and checked against their official test vectors.
 
@@ -102,7 +102,7 @@ See [Shown So Far](/evidence#shown-so-far).
 
 The [Orange Paper](https://github.com/BTCDecoded/blvm-spec) is a written specification of Bitcoin's consensus rules. It gives each rule a name, so the same rule can be pointed to in a document and in code.
 
-Echo is allied with it and written against it. Beside each consensus rule it enforces, Echo's code names the paper's rule, read at one named commit of the paper. A check confirms that every rule in the paper is named in the code or listed with the reason it is not.
+Echo is allied with it and written against it. Beside each consensus rule it enforces, where the paper states that rule, Echo's code names the paper's rule, read at one named commit of the paper. A check confirms that every rule in the paper is named in the code or listed with the reason it is not.
 
 Echo does not depend on it. Where the paper and the chain differ, Echo follows the chain and writes the difference down. Every other claim Echo makes is measured against the chain and Bitcoin Core, and stands without the paper.
 
@@ -118,7 +118,7 @@ Relay policy in Echo will live in one plain settings file, with every setting an
 
 ## Does it have a wallet? Will my wallet or Lightning node be able to use it?
 
-Echo has no wallet, and it contains no code that signs or generates keys.
+Echo has no wallet, and nothing the node's code can call signs or generates keys.
 
 Software written for Bitcoin Core's RPC interface is to connect to Echo through an adapter shipped beside the node. The adapter is not built yet. When it is, a list of tools tested unmodified against Echo will be published with it, and only tools on that list will be claimed to work.
 

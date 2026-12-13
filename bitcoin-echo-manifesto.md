@@ -8,7 +8,7 @@ Bitcoin's rules barely move.
 
 Oh, the software does. Thousands of commits. Dependencies updated, APIs refactored, optimizations applied. The code churns like a living thing, because that's what living things do.
 
-But the rules? What makes a block valid, what makes a transaction real, what makes the chain true? Since a pseudonymous programmer sent an email to a cryptography mailing list in 2008, they have changed rarely, and when they change, it is by soft fork, which only adds restrictions. The last such change, Taproot, activated in November 2021.
+But the rules? What makes a block valid, what makes a transaction real, what makes the chain true? Since a pseudonymous programmer sent an email to a cryptography mailing list in 2008, they have changed rarely, and for more than a decade always by soft fork, which only adds restrictions. The last such change, Taproot, activated in November 2021.
 
 The rules are stable. The software is not.
 
@@ -44,7 +44,7 @@ Not because no improvement is possible, but because the work has boundaries, and
 
 **`C11`.** Not because it's the best language, but because we expect it to outlast us. The standard is fixed once published, and compilers for it exist for nearly every computer. C's hazards are real, so we answer them with checks rather than care. The tests run under sanitizers that stop at the first memory error or undefined behavior. Before an edition is sealed, bounded proofs must cover the parsers, arithmetic and script stack, and every supported compiler and processor must give identical verdicts.
 
-**One vendored library.** Every library is a liability. Every package manager is a bet on someone else's decisions. So Echo makes exactly one such bet: `libsecp256k1`, the signature library Bitcoin Core uses, kept identical to a pinned upstream release and used only to verify. The hash functions are in Echo's own source and match their official test vectors. Nothing is fetched at build time. There is no `npm install`.
+**One vendored library.** Every library is a liability. Every package manager is a bet on someone else's decisions. So Echo makes exactly one such bet: `libsecp256k1`, the signature library Bitcoin Core uses, kept identical to a pinned upstream release and used only to verify. The hash functions are in Echo's own source and match their official test vectors. The build is designed to fetch nothing. There is no `npm install`.
 
 **Consensus separated from platform.** The core validation logic is pure computation: no I/O, no memory allocation, no clock, no threads, no global state. Bytes in, verdict out. It can be tested in isolation, and the same block always gets the same verdict. Only the platform layer touches sockets, threads, time or files. Operating systems change. The consensus core does not.
 
@@ -70,7 +70,7 @@ Today, most of the nodes that verify the chain run one codebase, Bitcoin Core, a
 
 We would like Echo to be one of many: dozens of independent implementations, even a hundred, each written separately and checked against the chain, against each other, and against a written specification anyone can read. With that many, a change to the rules would have to win over many independent teams, and the people who run their software, before most of the network enforced it. When the implementations agree, the agreement is evidence. When they disagree, one of them has a bug, and finding it is the point.
 
-That specification exists. The [Orange Paper](https://github.com/BTCDecoded/blvm-spec) writes Bitcoin's consensus rules down one by one and gives each a name. Echo is written against it: beside each consensus rule it enforces, Echo's code names the paper's rule. Where the paper and the chain disagree, the chain decides, and the difference is written down. Echo is allied with the paper, not dependent on it.
+That specification exists. The [Orange Paper](https://github.com/BTCDecoded/blvm-spec) writes Bitcoin's consensus rules down one by one and gives each a name. Echo is written against it: beside each consensus rule it enforces, where the paper states that rule, Echo's code names the paper's rule. Where the paper and the chain disagree, the chain decides, and the difference is written down. Echo is allied with the paper, not dependent on it.
 
 In 2018, Bitcoin Core fixed a bug that could have let a miner create bitcoin from nothing ([`CVE-2018-17144`](https://bitcoincore.org/en/2018/09/20/notice/)). It was found and fixed before anyone used it on Bitcoin's main network. An independent node that rejected such a block would have made it visible the moment it was mined.
 

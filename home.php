@@ -74,12 +74,12 @@ include __DIR__ . '/header.php';
             <p>Until the source is open, nobody else can rerun Echo's checks. So this site keeps two things apart: what Echo is designed to be, and what has been shown so far. The second is a list of our own results, and each will come with the command that reproduces it.</p>
         </div>
         <div class="prose standing">
-            <p class="dateline">Shown so far, as of 5 December 2026:</p>
+            <p class="dateline">Shown so far, as of 12 December 2026:</p>
             <ul data-status="done">
                 <li>Echo has validated every block of Bitcoin's main chain, running every script, from a Bitcoin Core node's block files and again from public peers it found for itself.</li>
                 <li>Its set of unspent coins equalled Bitcoin Core's at every height compared, the last of them the network's tip at block 978,852.</li>
                 <li>It passes every case in Bitcoin Core's consensus test vectors, with none skipped.</li>
-                <li>Its tests catch each of 2,514 faults put into the code on purpose.</li>
+                <li>Its tests catch each of 3,118 faults put into the code on purpose.</li>
             </ul>
             <p><a href="/evidence">The whole list, and what is still to be shown</a></p>
         </div>

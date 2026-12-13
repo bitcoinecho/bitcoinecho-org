@@ -31,8 +31,9 @@ Everything under [Still to Be Shown](#still-to-be-shown) is a claim Echo intends
 <li><a href="#nothing-the-nodes-code-can-call-signs-or-generates-keys">Nothing the node's code can call signs or generates keys.</a></li>
 <li><a href="#sha-256-ripemd-160-and-sha-1-are-implemented-in-the-tree-and-match-their-official-test-vectors"><code>SHA-256</code>, <code>RIPEMD-160</code> and <code>SHA-1</code> are implemented in the tree and match their official test vectors.</a></li>
 <li><a href="#a-block-that-arrives-tampered-with-or-too-early-is-never-held-against-the-genuine-block">A block that arrives tampered with, or too early, is never held against the genuine block.</a></li>
+<li><a href="#it-holds-its-own-against-hostile-peers">It holds its own against hostile peers.</a></li>
 <li><a href="#it-can-show-its-work-on-any-script-step-by-step">It can show its work on any script, step by step.</a></li>
-<li><a href="#its-code-names-the-orange-papers-rule-beside-each-consensus-rule-it-enforces">Its code names the Orange Paper's rule beside each consensus rule it enforces.</a></li>
+<li><a href="#its-code-names-the-orange-papers-rule-beside-each-consensus-rule-it-enforces-where-the-paper-states-that-rule">Its code names the Orange Paper's rule beside each consensus rule it enforces, where the paper states that rule.</a></li>
 </ol>
 </li>
 <li><a href="#still-to-be-shown">Still to Be Shown</a>
@@ -52,7 +53,7 @@ Everything under [Still to Be Shown](#still-to-be-shown) is a claim Echo intends
 
 ## Shown So Far
 
-*Our own results, as of 5 December 2026. Each is run again on the source of the first edition before it is sealed.*
+*Our own results, as of 12 December 2026. Each is run again on the source of the first edition before it is sealed.*
 
 <article class="claim" data-status="done">
 
@@ -152,7 +153,7 @@ When the network switches to a competing branch, a node has to undo blocks it al
 
 A test suite that passes no matter what proves nothing.
 
-**How it was checked.** A list of 2,514 deliberate faults is applied to the source, one at a time: a dropped opcode, signature hashing given one spent amount where it needs all of them, limits off by one, and more. Every one makes a test fail, with Clang on macOS and with GCC on Linux.
+**How it was checked.** A list of 3,118 deliberate faults is applied to the source, one at a time: a dropped opcode, signature hashing given one spent amount where it needs all of them, limits off by one, and more. Every one makes a test fail, with Clang on macOS and with GCC on Linux.
 
 </article>
 
@@ -196,6 +197,16 @@ A peer can send a real block with its contents altered, or a block whose timesta
 
 <article class="claim" data-status="done">
 
+### It holds its own against hostile peers.
+
+**How it was checked.** Tests run the node as it is built, over real connections on one machine, against peers of their own. One offers the first 100,000 headers of Bitcoin's main chain, which carry far less work than a chain must show before Echo keeps its headers: Echo keeps none of them and leaves the peer. One offers a branch with more work that holds a block breaking a rule, while another has the valid chain: Echo ends on the valid chain. One withholds the blocks it was asked for and holds up the rest: two seconds later, Echo leaves it.
+
+<p class="note"><strong>Not shown.</strong> No check has a peer flood the node with messages over a real connection, as fast as the connection allows.</p>
+
+</article>
+
+<article class="claim" data-status="done">
+
 ### It can show its work on any script, step by step.
 
 **How it was checked.** Trace tests compare the stack at each step with known results. Verdicts are identical with tracing on and off.
@@ -204,7 +215,7 @@ A peer can send a real block with its contents altered, or a block whose timesta
 
 <article class="claim" data-status="done">
 
-### Its code names the Orange Paper's rule beside each consensus rule it enforces.
+### Its code names the Orange Paper's rule beside each consensus rule it enforces, where the paper states that rule.
 
 The [Orange Paper](https://github.com/BTCDecoded/blvm-spec) is a written specification of Bitcoin's consensus rules, and gives each rule a name. Echo's code cites one named commit of the paper. Where the paper and the chain differ, Echo follows the chain, and a document in the source lists each difference.
 
@@ -223,7 +234,6 @@ No other result on this page rests on the paper. Each is measured against the ch
 ### The node
 
 <ul data-status="waiting">
-<li><strong>It holds its own against hostile peers.</strong> Tests send a flood of low-work headers, which must not exhaust memory; an invalid block followed by the valid chain; and a peer that stalls.</li>
 <li><strong>Pruning is optional.</strong> A pruned sync must reach the same set of coins as Bitcoin Core.</li>
 <li><strong>Relay policy and storage choices live in one plain settings file, and policy never affects which blocks are valid.</strong> Blocks containing transactions that the policy would refuse to relay must still validate.</li>
 <li><strong>The node serves no interface of its own. Everything a GUI shows comes through one documented API, frozen with the edition.</strong> The API is defined by a contract file in the source, and a conformance test checks every message of a recorded session against it.</li>
