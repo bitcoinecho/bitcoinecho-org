@@ -78,6 +78,7 @@ include __DIR__ . '/header.php';
             <ul data-status="done">
                 <li>Echo has validated every block of Bitcoin's main chain, running every script, from a Bitcoin Core node's block files and again from public peers it found for itself.</li>
                 <li>Its set of unspent coins equalled Bitcoin Core's at every height compared, among them the network's tip at block 978,852.</li>
+                <li>Pruning is optional, and a pruned sync reached the same set of coins as Bitcoin Core.</li>
                 <li>It passes every case in Bitcoin Core's consensus test vectors, with none skipped.</li>
                 <li>Its tests catch each of 3,118 faults put into the code on purpose.</li>
             </ul>
