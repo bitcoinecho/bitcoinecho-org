@@ -54,7 +54,7 @@ Everything under [Still to Be Shown](#still-to-be-shown) is a claim Echo intends
 
 ## Shown So Far
 
-*Our own results, as of 15 December 2026. Each is run again on the source of the first edition before it is sealed.*
+*Our own results, as of 16 December 2026. Each is run again on the source of the first edition before it is sealed.*
 
 <article class="claim" data-status="done">
 
@@ -100,7 +100,7 @@ The node program itself does not read a Bitcoin Core folder yet.
 
 ### Compared with Bitcoin Core's own validation library, it has never given a different verdict on a transaction or a script.
 
-**How it was checked.** Differential tests give the same inputs to Echo and to `libbitcoinkernel`, Bitcoin Core's validation library, built from a pinned Core release and linked into the test tools only, never into the node. When parsing, both must accept or reject the same inputs and compute the same transaction IDs. When running scripts, both must reach the same verdict. The script fuzzer includes validly signed cases as well as random ones, and reports how many accepting cases it reached for each opcode and signature type.
+**How it was checked.** Differential tests give the same inputs to Echo and to `libbitcoinkernel`, Bitcoin Core's validation library, built from a pinned Core release and linked into the test tools only, never into the node. When parsing, both must accept or reject the same inputs and compute the same transaction IDs. When running scripts, both must reach the same verdict. The script fuzzer includes validly signed cases as well as random ones, and reports how many accepting cases it reached for each opcode and signature type. Each run of the checks puts the same 3,108,914 cases to both: transactions, blocks, headers, scripts and signature hashes, most of them transactions and blocks damaged in one place. The two give the same answer on every one.
 
 </article>
 
@@ -154,7 +154,7 @@ When the network switches to a competing branch, a node has to undo blocks it al
 
 A test suite that passes no matter what proves nothing.
 
-**How it was checked.** A list of 3,118 deliberate faults is applied to the source, one at a time: a dropped opcode, signature hashing given one spent amount where it needs all of them, limits off by one, and more. Every one makes a test fail, with Clang on macOS and with GCC on Linux.
+**How it was checked.** A list of 3,128 deliberate faults is applied to the source, one at a time: a dropped opcode, signature hashing given one spent amount where it needs all of them, limits off by one, and more. Every one makes a test fail, with Clang on macOS and with GCC on Linux.
 
 </article>
 
