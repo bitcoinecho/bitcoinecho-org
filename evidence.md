@@ -32,6 +32,7 @@ Everything under [Still to Be Shown](#still-to-be-shown) is a claim Echo intends
 <li><a href="#sha-256-ripemd-160-and-sha-1-are-implemented-in-the-tree-and-match-their-official-test-vectors"><code>SHA-256</code>, <code>RIPEMD-160</code> and <code>SHA-1</code> are implemented in the tree and match their official test vectors.</a></li>
 <li><a href="#a-block-that-arrives-tampered-with-or-too-early-is-never-held-against-the-genuine-block">A block that arrives tampered with, or too early, is never held against the genuine block.</a></li>
 <li><a href="#it-holds-its-own-against-hostile-peers">It holds its own against hostile peers.</a></li>
+<li><a href="#pruning-is-optional-and-a-pruned-sync-reached-the-same-set-of-coins-as-bitcoin-core">Pruning is optional, and a pruned sync reached the same set of coins as Bitcoin Core.</a></li>
 <li><a href="#it-can-show-its-work-on-any-script-step-by-step">It can show its work on any script, step by step.</a></li>
 <li><a href="#its-code-names-the-orange-papers-rule-beside-each-consensus-rule-it-enforces-where-the-paper-states-that-rule">Its code names the Orange Paper's rule beside each consensus rule it enforces, where the paper states that rule.</a></li>
 </ol>
@@ -53,13 +54,13 @@ Everything under [Still to Be Shown](#still-to-be-shown) is a claim Echo intends
 
 ## Shown So Far
 
-*Our own results, as of 12 December 2026. Each is run again on the source of the first edition before it is sealed.*
+*Our own results, as of 15 December 2026. Each is run again on the source of the first edition before it is sealed.*
 
 <article class="claim" data-status="done">
 
 ### It has validated every block of Bitcoin's main chain, from the first, running every script.
 
-Four times so far. Twice a replay tool, built from the same consensus code and store as the node, read a Bitcoin Core node's block files directly. Twice the node itself downloaded the chain: once from that Core node, and once from public peers it found for itself. The last run brought it level with the network at block 978,852 on 5 December 2026.
+Five times so far. Twice a replay tool, built from the same consensus code and store as the node, read a Bitcoin Core node's block files directly. Three times the node itself downloaded the chain: twice from that Core node, the second time pruned, and once from public peers it found for itself. The run from public peers brought it level with the network at block 978,852 on 5 December 2026.
 
 Bitcoin Core, by default, skips script checks for blocks buried beneath a block hash built into each release, a setting called assume-valid. Echo has no such hash.
 
@@ -207,6 +208,18 @@ A peer can send a real block with its contents altered, or a block whose timesta
 
 <article class="claim" data-status="done">
 
+### Pruning is optional, and a pruned sync reached the same set of coins as Bitcoin Core.
+
+A pruned node validates every block, like any other node, and then deletes its oldest block files to save disk space, keeping the newest blocks and the headers of every block.
+
+**How it was checked.** The node took Bitcoin's whole main chain from a Bitcoin Core node on the same machine, with its pruning set to 550 MiB, the least Bitcoin Core allows. It was stopped eight times, the last at that Core node's tip, block 978,856. At each stop, every coin in its store was read and hashed, and the hash equalled Bitcoin Core's for the same height. It was killed once on the way, and went on from the last point it had saved. Its block files came to 786 MiB at the most: the setting is where deleting begins, not a hard limit, and the newest blocks, which it may still have to undo, are kept whatever the setting.
+
+<p class="note"><strong>Not shown.</strong> No pruned node has taken the main chain from public peers, followed new blocks at the tip for days, or switched to a competing branch of the main chain.</p>
+
+</article>
+
+<article class="claim" data-status="done">
+
 ### It can show its work on any script, step by step.
 
 **How it was checked.** Trace tests compare the stack at each step with known results. Verdicts are identical with tracing on and off.
@@ -234,7 +247,6 @@ No other result on this page rests on the paper. Each is measured against the ch
 ### The node
 
 <ul data-status="waiting">
-<li><strong>Pruning is optional.</strong> A pruned sync must reach the same set of coins as Bitcoin Core.</li>
 <li><strong>Relay policy and storage choices live in one plain settings file, and policy never affects which blocks are valid.</strong> Blocks containing transactions that the policy would refuse to relay must still validate.</li>
 <li><strong>The node serves no interface of its own. Everything a GUI shows comes through one documented API, frozen with the edition.</strong> The API is defined by a contract file in the source, and a conformance test checks every message of a recorded session against it.</li>
 <li><strong>Through that API it shows the verdict of each rule for any block.</strong></li>
